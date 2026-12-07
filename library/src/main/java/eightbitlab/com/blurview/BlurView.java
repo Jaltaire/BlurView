@@ -165,6 +165,13 @@ public class BlurView extends FrameLayout {
         return blurController.setBlurEnabled(enabled);
     }
 
+    /**
+     * @see BlurViewFacade#setDownscaleSnapshot(boolean)
+     */
+    public BlurViewFacade setDownscaleSnapshot(boolean enabled) {
+        return blurController.setDownscaleSnapshot(enabled);
+    }
+
     @Override
     public void setRotation(float rotation) {
         super.setRotation(rotation);

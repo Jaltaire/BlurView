@@ -242,6 +242,11 @@ public final class PreDrawBlurController implements BlurController {
     }
 
     @Override
+    public BlurViewFacade setDownscaleSnapshot(boolean enabled) {
+        return this;
+    }
+
+    @Override
     public BlurViewFacade setOverlayColor(int overlayColor) {
         if (this.overlayColor != overlayColor) {
             this.overlayColor = overlayColor;

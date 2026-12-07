@@ -63,6 +63,20 @@ The BlurTarget may contain other BlurTargets and BlurViews though.<br/>
            .setBlurRadius(radius)
 ```
 
+## Downscaling the snapshot on API 31+
+On API 31+ the snapshot of the BlurTarget is recorded at full size, and RenderEffect downscales it internally
+only for the blur pass. When the content under a BlurView changes every frame, recording it at full size
+can dominate the GPU time of each frame. You can opt in to recording it at 1/scaleFactor of its size,
+as BlurView always does below API 31:
+```Java
+    blurView.setupWith(target)
+           .setBlurRadius(radius)
+           .setDownscaleSnapshot(true);
+```
+The blur radius is adjusted to keep the same blur strength. The trade-off is precision: fine detail moving
+under the BlurView can shimmer, because it's sampled on a coarser grid. Leave it disabled (the default) if that
+shows in your content, or use a smaller scale factor.
+
 ## SurfaceView, TextureView, VideoView, MapFragment, GLSurfaceView, etc
 TextureView can be blurred only on API 31+. Everything else (which is SurfaceView-based) can't be blurred, unfortunately.
 

@@ -10,6 +10,7 @@ import android.widget.SeekBar;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -31,6 +32,7 @@ public class MainActivity extends AppCompatActivity {
     private BlurView bottomBlurView;
     private BlurView topBlurView;
     private SeekBar radiusSeekBar;
+    private SwitchCompat downscaleSwitch;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,6 +70,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
         radiusSeekBar = findViewById(R.id.radiusSeekBar);
+        downscaleSwitch = findViewById(R.id.downscaleSwitch);
     }
 
     private void setupViewPager() {
@@ -102,6 +105,11 @@ public class MainActivity extends AppCompatActivity {
                 topBlurView.setBlurRadius(blurRadius);
                 bottomBlurView.setBlurRadius(blurRadius);
             }
+        });
+
+        downscaleSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            topBlurView.setDownscaleSnapshot(isChecked);
+            bottomBlurView.setDownscaleSnapshot(isChecked);
         });
     }
 
